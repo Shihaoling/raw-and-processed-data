@@ -432,8 +432,7 @@
     5
   ],
   "failure_time": 4.215223021238593,
-  "event_source": "seeded rule (seed 20262149)",
-  "random_seed": 20262149,
+  "event_source": "randomized selection rule",
   "status": "completed",
   "rtar_runtime_seconds": 0.04546624998329207,
   "event_state": {

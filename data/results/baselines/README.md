@@ -1,14 +1,15 @@
-# VNS and ALNS baseline records
+# VNS and ALNS planning baselines
 
-| Path | Contents |
+These records support the first-stage comparison of self-learning variable neighborhood search (SVNS), variable neighborhood search (VNS), and adaptive large neighborhood search (ALNS). [Published article](https://doi.org/10.1016/j.apm.2026.117407)
+
+| Files | Contents |
 |---|---|
-| [dd15_rerun/](dd15_rerun/) | VNS and ALNS run records with drone endurance `DD = 15`, matching the current generated-instance setting. |
-| [original_dd5/](original_dd5/) | Earlier VNS and ALNS run records with `DD = 5`, retained for provenance. |
-| [baseline_common_model_evaluation.csv](baseline_common_model_evaluation.csv) | Baseline plans evaluated with the common schedule model; the manuscript tables use the best-of-five objective values from this evaluation. |
+| [Common-model evaluation](baseline_common_model_evaluation.csv) | One row per instance with the SVNS mean completion time, the VNS and ALNS best-of-five values, and the percentage reduction relative to each baseline. |
+| [Published endurance setting](published_endurance_15/) | Five runs per instance for each baseline with drone endurance `DD = 15` model time units, as in the published comparison. |
+| [Historical endurance setting](historical_endurance_5/) | Earlier runs of the same two baselines with drone endurance `DD = 5` model time units. |
 
-Each run directory contains 30 instance records per algorithm. Original JSON filenames,
-fields, and numerical results are preserved. The `V` suffix in a filename denotes fleet
-size, not the drone-endurance setting.
+## Reading the comparison
 
-The former top-level `ALNS/` and `VNS/` subdirectories are now under `original_dd5/`.
-Historical source paths inside the records are retained as provenance.
+`svns_obj_mean` is the mean completion time over five SVNS runs. The article uses `vns_best_common_model` and `alns_best_common_model` for the baselines. These columns give the best completion times across five runs after evaluating plans under the same scheduling model. The `*_best_reported` columns preserve the completion times from the baseline run records. Each `*_gap_percent` is calculated as `100 × (baseline − SVNS mean) / baseline`, using the corresponding common-model baseline value.
+
+Each endurance directory has `VNS/` and `ALNS/` subdirectories with 30 instance files per algorithm. Each JSON file records the method parameters and five run records, including truck and drone routes, completion times, and runtimes. In filenames such as `result_ALNS_C_9_30_V_5.json`, `V_5` means five drones. The endurance is recorded separately in `parameters.DD`.

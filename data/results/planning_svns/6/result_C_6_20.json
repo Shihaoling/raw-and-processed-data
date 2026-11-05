@@ -178,7 +178,6 @@
         "runs": [
             {
                 "repeat": 1,
-                "seed": 20265912,
                 "failed_attempts": [],
                 "global_optimal_time": 10.906707512166662,
                 "time_elapsed": 106.06654477119446,
@@ -186,7 +185,6 @@
             },
             {
                 "repeat": 2,
-                "seed": 20265913,
                 "failed_attempts": [],
                 "global_optimal_time": 10.326545886771545,
                 "time_elapsed": 75.41100287437439,
@@ -194,7 +192,6 @@
             },
             {
                 "repeat": 3,
-                "seed": 20265914,
                 "failed_attempts": [],
                 "global_optimal_time": 8.94534526785967,
                 "time_elapsed": 37.95524597167969,
@@ -202,7 +199,6 @@
             },
             {
                 "repeat": 4,
-                "seed": 20265915,
                 "failed_attempts": [],
                 "global_optimal_time": 10.326545886771545,
                 "time_elapsed": 88.11314082145691,
@@ -210,7 +206,6 @@
             },
             {
                 "repeat": 5,
-                "seed": 20265916,
                 "failed_attempts": [],
                 "global_optimal_time": 8.94534526785967,
                 "time_elapsed": 35.79359698295593,

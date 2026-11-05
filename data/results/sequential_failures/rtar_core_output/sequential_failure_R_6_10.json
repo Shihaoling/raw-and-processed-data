@@ -301,7 +301,6 @@
   },
   "original_completion": 8.340391890150384,
   "experiment": "sequential_failure",
-  "random_seed": 20262159,
   "requested_failure_count": 2,
   "events": [
     {

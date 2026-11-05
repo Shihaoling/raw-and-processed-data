@@ -1230,7 +1230,7 @@
   "experiment": "single_failure",
   "failed_drone_id": 2,
   "failure_time": 7.8680979794108,
-  "event_source": "seeded rule (seed 20262533)",
+  "event_source": "randomized selection rule",
   "status": "completed",
   "rtar_runtime_seconds": 0.09601516596740112,
   "event_state": {

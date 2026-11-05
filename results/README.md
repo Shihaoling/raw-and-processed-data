@@ -1,8 +1,6 @@
-# Legacy results: new location
+# Experiment results
 
-This directory has moved to **[archive/legacy_results/](../archive/legacy_results/)**.
+- [Results reported in the article](../data/results/) include the planning, failure-recovery, sensitivity and GIS case experiments.
+- The [historical results archive](../archive/legacy_results/) contains the earlier experiments formerly stored at this path.
 
-This README preserves the former directory entry point. Individual files are now at
-their new paths; GitHub does not automatically redirect old file links.
-See [directory changes](../DIRECTORY_CHANGES.md), or browse the
-[complete previous directory](https://github.com/Shihaoling/raw-and-processed-data/tree/4211439c4ae4225932b5f8f3f531a152410364fd/results).
+For files cited under the former top-level `results/` path, see the [directory changes](../DIRECTORY_CHANGES.md) or [browse the directory at its earlier revision](https://github.com/Shihaoling/raw-and-processed-data/tree/4211439c4ae4225932b5f8f3f531a152410364fd/results).

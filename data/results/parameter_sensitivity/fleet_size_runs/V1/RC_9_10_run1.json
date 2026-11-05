@@ -1,8 +1,6 @@
 {
   "case": "RC_9_10",
   "repeat": 1,
-  "seed": 20262922,
-  "effective_seed": 20262922,
   "failed_attempts": [],
   "protocol": {
     "max_iter": 500,

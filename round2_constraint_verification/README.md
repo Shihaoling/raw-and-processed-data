@@ -1,8 +1,5 @@
-# Constraint verification: new location
+# First-stage constraint verification
 
-This directory has moved to **[constraint_verification/](../constraint_verification/)**.
+The [verification directory](../constraint_verification/) contains the report, [complete reproduction package](../constraint_verification/constraint_verification_package.zip) and file checksums for the published article.
 
-This README preserves the former directory entry point. Individual files are now at
-their new paths; GitHub does not automatically redirect old file links.
-See [directory changes](../DIRECTORY_CHANGES.md), or browse the
-[complete previous directory](https://github.com/Shihaoling/raw-and-processed-data/tree/4211439c4ae4225932b5f8f3f531a152410364fd/round2_constraint_verification).
+For files cited under the former `round2_constraint_verification/` path, see the [directory changes](../DIRECTORY_CHANGES.md) or [browse the directory at its earlier revision](https://github.com/Shihaoling/raw-and-processed-data/tree/4211439c4ae4225932b5f8f3f531a152410364fd/round2_constraint_verification).

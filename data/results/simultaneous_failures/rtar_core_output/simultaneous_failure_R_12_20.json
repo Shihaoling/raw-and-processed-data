@@ -994,7 +994,6 @@
   ],
   "failure_time": 14.537298161508335,
   "event_source": "historical record",
-  "random_seed": 20262542,
   "status": "completed",
   "rtar_runtime_seconds": 0.0027826669975183904,
   "event_state": {

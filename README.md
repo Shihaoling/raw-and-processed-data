@@ -1,47 +1,37 @@
-# Failure-Aware Truck–Drone Collaborative Routing for Multi-Type Coverage Tasks
+# Failure-aware truck–drone collaborative routing for multi-type coverage tasks
 
-This repository provides the instance data, experimental results, and constraint-verification materials accompanying the manuscript.
+This repository contains the problem instances, experimental results, and first-stage model verification materials for:
 
-## Start here
+Haoling Shi, Hongtao Lei, Lailong Luo, and Cheng Zhu. “Failure-aware truck–drone collaborative routing for multi-type coverage tasks.” *Applied Mathematical Modelling*, vol. 164 (April 2027), article 117407. [https://doi.org/10.1016/j.apm.2026.117407](https://doi.org/10.1016/j.apm.2026.117407)
 
-| Directory | Contents |
+First available online on 30 October 2026. Elsevier published the Version of Record on 2 November 2026.
+
+## Find the data
+
+| What are you looking for? | Files |
 |---|---|
-| [data/](data/) | Data supporting the current revised manuscript: generated and GIS instances, planning and baseline results, failure-recovery results, sensitivity analyses, and validation records. |
-| [constraint_verification/](constraint_verification/) | Constraint-reduction report and a complete archive of the verification scripts, inputs, solver logs, results, figures, and reproduction instructions. |
-| [archive/legacy_results/](archive/legacy_results/) | Results from the earlier repository release, retained for provenance. Use `data/` for the current manuscript results. |
+| Inputs for the 30 generated instances | [Instance JSON files grouped by target count](data/instances/generated/) |
+| Nominal routes and algorithm comparisons | [SVNS planning summary](data/results/planning_svns/svns_planning_summary.csv) · [VNS and ALNS baseline guide](data/results/baselines/) |
+| Recovery after drone failures | [Single-failure results](data/results/single_failure/single_failure_summary.csv) · [Simultaneous failures](data/results/simultaneous_failures/simultaneous_failure_summary.csv) · [Sequential failures](data/results/sequential_failures/sequential_failure_summary.csv) |
+| Fleet size, endurance, and algorithm parameters | [Sensitivity experiments](data/results/parameter_sensitivity/) |
+| Berlin Hauptbahnhof case study | [Geographic inputs](data/instances/gis/) · [SVNS plan](data/results/gis_case/svns_planning/) · [Recovery schedules](data/results/gis_case/failure_recovery_run/) |
+| Numbers behind the article tables | [Numerical comparison records](data/validation/article_reported_values.json) · [Data guide and scope of the reported results](data/README.md) |
+| Model constraints and solver checks | [Verification report (PDF)](constraint_verification/Constraint_Reduction_and_COPT_Verification.pdf) · [Scripts, inputs, and logs (ZIP)](constraint_verification/constraint_verification_package.zip) |
 
-## Current manuscript data
+See the [data guide](data/README.md) for experimental settings, file formats, and which instances have individual five-run records. The [file manifest](data/validation/file_manifest.csv) lists paths, byte sizes, and SHA-256 digests for the files in `data/`.
 
-See [data/README.md](data/README.md) for the file structure, experimental settings, and available run records.
+### Reading instance names
 
-- [Instances](data/instances/): 30 generated instances and the Berlin Hauptbahnhof GIS case.
-- [Results](data/results/): SVNS planning, VNS and ALNS baselines, single and multiple drone failures, parameter sensitivity, and the GIS case.
-- [Validation](data/validation/): manuscript values, audit records, and the file manifest.
+The paper labels an instance by its distribution, number of area-coverage node pairs, and number of targets. In filenames the two counts appear in the opposite order. For example, **C-4-3** in the article is [`instance_C_3_4.json`](data/instances/generated/3/instance_C_3_4.json), a clustered instance with three targets and four area-coverage node pairs. The other distribution codes are `R` (random) and `RC` (random-clustered).
 
-JSON files contain instance inputs, routes, and schedules. CSV files provide result summaries, and XLSX files preserve analysis tables. The data directory contains data and validation records; the constraint-verification scripts are supplied in the archive linked below.
+### Reproducing the constraint checks
 
-### Instance names
+The [verification guide](constraint_verification/README.md) covers the audit of 105 stored SVNS plans, constraint-removal tests on toy instances, and COPT comparisons on three small instances. The package includes an equation-number crosswalk, the original solver bounds and gaps, and instructions for running the checks. Re-solving the models requires COPT and a suitable license. [Package checksums](constraint_verification/SHA256SUMS.txt)
 
-Generated instance files use `instance_<distribution>_<targets>_<area_coverage_node_pairs>.json`. The distribution codes are `C` (clustered), `R` (random), and `RC` (random-clustered). The directories `3`, `6`, `9`, and `12` indicate the number of coverage targets.
+### Geographic data
 
-For example, `instance_C_3_4.json` has 3 coverage targets and 4 area-coverage node pairs. Its code identifier `C_3_4` corresponds to **C-4-3** in the manuscript, where the two counts appear in the opposite order.
+The Berlin case uses geographic features from OpenStreetMap. Map data © OpenStreetMap contributors. [Attribution and licensing](https://www.openstreetmap.org/copyright)
 
-## Constraint verification
+### Earlier releases
 
-- [Read the report (PDF)](constraint_verification/Constraint_Reduction_and_COPT_Verification.pdf)
-- [Download the complete verification archive](constraint_verification/round2_constraint_verification.zip)
-- [Check the SHA-256 digests](constraint_verification/SHA256SUMS.txt)
-
-Extract the archive and follow its README to inspect the records or run the checks. It includes the row-by-row audit of 105 stored SVNS plans, toy-instance constraint-removal tests, and archived COPT runs on the three small instances. The report and code use R1 constraint numbers; the included `equation_crosswalk.csv` maps these to the current manuscript.
-
-The archive preserves historical solver runs. Its README distinguishes the original comparisons from confirmation runs and records the bounds, gaps, and dependencies. Non-solver checks use the included inputs; re-solving requires a user-supplied COPT installation and appropriate license.
-
-## GIS attribution
-
-The Berlin Hauptbahnhof geographic features are derived from OpenStreetMap. Map data © OpenStreetMap contributors; see the [OpenStreetMap attribution and license information](https://www.openstreetmap.org/copyright). The source geographic records and model instance are provided in [data/instances/gis/](data/instances/gis/).
-
-## Previous directory names
-
-The former top-level directories `current_revision_data/`, `round2_constraint_verification/`, and `results/` retain README pointers to `data/`, `constraint_verification/`, and `archive/legacy_results/`, respectively.
-
-See [directory changes](DIRECTORY_CHANGES.md) for the path mapping and a link to the complete pre-reorganization snapshot.
+The [archive](archive/) preserves the earlier experiments and their file manifest. For an older link, use the [directory and filename map](DIRECTORY_CHANGES.md) to locate its current counterpart or open the corresponding repository snapshot.
